@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>School Project</title>
+
+<style>
+body {
+margin:0;
+font-family:Arial, sans-serif;
+background-color:#f4f6f9;
+}
+
+/* Navbar */
+.navbar{
+background-color:#2c3e50;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 20px;
+}
+
+.navbar h1{
+color:white;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+}
+
+.nav-links li{
+margin-left:20px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:14px 10px;
+cursor:pointer;
+}
+
+.nav-links a:hover{
+background-color:#34495e;
+border-radius:4px;
+}
+
+.section{
+text-align:center;
+padding:40px;
+}
+
+.section img{
+margin-top:15px;
+border-radius:10px;
+}
+
+.section p{
+width:60%;
+margin:auto;
+color:#555;
+}
+
+input{
+padding:8px;
+margin:5px;
+width:200px;
+}
+
+button{
+padding:8px 15px;
+background-color:#2c3e50;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background-color:#34495e;
+}
+
+.error{
+color:red;
+}
+
+/* Login Sections */
+#studentLoginSection,
+#teacherLoginSection,
+#principalLoginSection{
+display:none;
+padding:40px;
+text-align:center;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+
+<!-- Navbar -->
+<div class="navbar">
+<h1>School Project</h1>
+
+<ul class="nav-links">
+<li><a href="schoolPROJECT_mainPAge.html">Home</a></li>
+<li><a onclick="showStudentLogin()">Student Login</a></li>
+<li><a onclick="showTeacherLogin()">Teacher Login</a></li>
+<li><a onclick="showPrincipalLogin()">Principal Login</a></li>
+<li><a href="aiChatBox.html">AI ChatBox</a></li>
+<li><a href="galleryDashboard.jsp">Gallery</a></li>
+li><a onclick="logout()"></a></li>    
+</ul>
+</div>
+
+
+ 
+<div id="logoutuser">
+
+<form action=logout method="post">
+
+<button type="submit"><h3>Logout</h3></button>
+
+</form>
+</div>
+
+
+
+<!-- ================= STUDENT LOGIN ================= -->
+
+<div id="studentLoginSection">
+
+<h2>Student Login</h2>
+<form action="/studentLogin" method="post">
+<input type="text" name="studentSName" placeholder="Enter Username"><br>
+<input type="number" name="studenStId" placeholder="Enter Id" required><br>
+<button type="submit">Login</button>
+</form>
+
+</div>
+
+<!-- ================= TEACHER LOGIN ================= -->
+
+<div id="teacherLoginSection">
+
+<h2>Teacher Login</h2>
+
+<form action="/schoolPjt" method="post">
+
+<input type="text" name="teacherLoginName" placeholder="Enter Username"><br>
+<input type="password" name="teacherLoginPass" placeholder="Enter Password"><br>
+<input type="text" name="teacherLoginId" placeholder="enter Id" required><br>
+<button onclick="validateTeacherLogin()">Login</button>
+
+</form>
+</div>
+
+<!-- ================= PRINCIPAL LOGIN ================= -->
+
+<div id="principalLoginSection">
+
+<h2>Principal Login</h2>
+
+<form action="/principalLogin" method="post">
+<input type="text" name="principalName" placeholder="Enter Username"><br>
+<input type="password" name="principalPassword" placeholder="Enter Password" required><br>
+<button onclick="validateLogin()">Login</button>
+</form>
+
+</div>
+
+<!-- ===== ORIGINAL CONTENT BELOW ===== -->
+
+<div class="section">
+<h2>Welcome to School Management System</h2>
+<p>Please select your login option from the navigation bar.</p>
+</div>
+
+<div class="section">
+<h2>Our School</h2>
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=80"
+width="400">
+<p>
+Our school provides quality education with modern classrooms,
+experienced faculty, and a safe learning environment.
+</p>
+</div>
+
+<div class="section">
+<h2>Principal</h2>
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80"
+width="300">
+<p>
+Our Principal leads the institution with dedication and vision,
+ensuring academic excellence and discipline.
+</p>
+</div>
+
+<div class="section">
+<h2>Chairman</h2>
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80"
+width="300">
+<p>
+The Chairman provides strong leadership and strategic direction
+for the overall growth and development of the school.
+</p>
+</div>
+
+
+<!--   this is for  ✅ POPUP -->
+<div id="popup" style="
+    position:fixed;
+    top:20%;
+    right:50px;
+    transform:translateY(-50%);
+    background:#e74c3c;
+    color:white;
+    padding:30px 40px;
+    border-radius:9px;
+    display:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+">
+    <span id="popupMsg"></span>
+</div>
+
+
+
+
+
+<script>
+
+
+// show student login
+function showStudentLogin(){
+closeAllSections();
+document.getElementById("studentLoginSection").style.display="block";
+}
+
+// show teacher login
+function showTeacherLogin(){
+closeAllSections();
+document.getElementById("teacherLoginSection").style.display="block";
+}
+
+// show principal login
+function showPrincipalLogin(){
+closeAllSections();
+document.getElementById("principalLoginSection").style.display="block";
+}
+
+// close sections
+function closeAllSections(){
+document.getElementById("studentLoginSection").style.display="none";
+document.getElementById("teacherLoginSection").style.display="none";
+document.getElementById("principalLoginSection").style.display="none";
+
+}
+
+// validations
+function validateStudentLogin(){
+var user=document.getElementById("studentUs").value;
+var pass=document.getElementById("studentPa").value;
+
+if(user==="student" && pass==="1234"){
+alert("Student Login Successful");
+window.location.href="studentDashboard.jsp";
+
+}else{
+document.getElementById("studentError").innerText="Invalid Username or Password!";
+}
+}
+
+function validateTeacherLogin(){
+var user=document.getElementById("teacherLoginName").value;
+var pass=document.getElementById("teacherLoginPass").value;
+
+if(user==="teacher" && pass==="1234")
+{
+	alert("Teacher Login Successful");
+	window.location.href="teacherDashboard.jsp";
+}
+else
+{
+document.getElementById("teacherError").innerText="Invalid Username or Password!";
+
+
+} 
+}
+
+function validateLogin(){
+var user=document.getElementById("username").value;
+var pass=document.getElementById("password").value;
+
+
+  <!--if principal login is successful then it redirects to window.location.href=""-->
+
+if(user==="admin" && pass==="1234")
+{
+alert("Principal Login Successful");
+
+window.location.href="principalDashboard.jsp";
+}
+else
+{
+document.getElementById("errorMsg").innerText="Invalid Username or Password!";
+}
+}
+
+</script>
+
+
+<!-- =================popup section======================= -->
+	
+
+
+<script>
+<!--  ========================TEACHER SECTION=========================================  -->
+
+
+
+var params = new URLSearchParams(window.location.search);
+
+var popup = document.getElementById("popup");
+var popupMsg = document.getElementById("popupMsg");
+
+//---------Teacher Login Fail-----
+  var loginFail = params.get("loginFail");
+  
+  if(loginFail==="submitted")
+	  { 
+	  popupMsg.innerText="Login Failed! Please Try again";
+	  popup.style.display = "block";
+	  setTimeout(function () {
+		    popup.style.display = "none";
+		}, 6000);
+	  }
+  
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

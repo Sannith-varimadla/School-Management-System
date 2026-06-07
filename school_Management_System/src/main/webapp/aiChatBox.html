@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+</head>
+<body>
+
+<h2>School AI Assistant</h2>
+
+<input type="text" id="question" placeholder="Ask something">
+<button onclick="askAI()">Send</button>
+
+<p id="response"></p>
+
+<script>
+
+async function askAI() {
+
+    let question =
+        document.getElementById("question").value;
+
+    let response = await fetch("/askAI", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain"
+        },
+        body: question
+    });
+
+    let data = await response.text();
+
+    document.getElementById("response").innerText = data;
+}
+
+</script>
+
+</body>
+</html>
